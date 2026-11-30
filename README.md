@@ -2,6 +2,10 @@
 
 A Python and Pygame simulation of an autonomous Pac-Man agent navigating partially observable grid mazes to locate food using uninformed search strategies, procedural maze generation, terminal ANSI color reporting, and 2D sprite animation.
 
+# Pac-Man AI Search & Exploration Simulator
+
+A Python and Pygame simulation of an autonomous Pac-Man agent navigating partially observable grid mazes to locate food using uninformed search strategies, procedural maze generation, terminal ANSI color reporting, and 2D sprite animation.
+
 ## Features
 
 - **Search Algorithms (`algorithm.py`, `frontier.py`):**
@@ -13,7 +17,7 @@ A Python and Pygame simulation of an autonomous Pac-Man agent navigating partial
   - Generate randomized solvable mazes via depth-first recursive backtracker (`Maze`) with boundary repair.
 - **Visualization & Telemetry (`animation.py`, `print.py`):**
   - Terminal ANSI-colored step-by-step action logs (`walked`, `visited`, `actions`) and ASCII map state dumps.
-  - Interactive Pygame animations displaying the full maze, explored fog-of-war map (`?` cells), and animated Pac-Man sprite traversal.
+  - Interactive Pygame animations displaying the full maze, explored fog-of-war map (`?` cells), and animated Pac-Man sprite traversal (`R` to replay path, `Esc` to return to the CLI menu).
 
 ## Project Structure
 
@@ -30,6 +34,7 @@ pacman-ai-search-simulator/
     ├── status.py                # Grid cell state enum (EMPTY, FOOD, BLOCK)
     ├── map.py                   # File map loader & procedural maze builder
     ├── maze.py                  # Recursive backtracker maze generator
+    ├── animation.py             # Pygame 2D maze and agent path animations
     ├── print.py                 # Colored console trace & ASCII map printer
     ├── color.py                 # ANSI & RGB color constants
     ├── inputs.txt               # Default 16x19 maze and directional cost configuration
@@ -44,12 +49,13 @@ pacman-ai-search-simulator/
 ## Getting Started
 
 ### Prerequisites
-- Python 3.10+ (uses structural `match` statements)
-- `pygame`
+
+- Python 3.10+ (uses structural `match` statements; tested on Python 3.14)
+- `pygame-ce`
 
 ### Installation & Run
+
 ```bash
 pip install -r requirements.txt
-cd src
-python main.py
+python src/main.py
 ```
